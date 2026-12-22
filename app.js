@@ -6,13 +6,12 @@ let appData = {
 };
 
 let deferredInstallPrompt = null;
+let modalCloseTimer = null;
 
-// Format Rupiah
 function formatRupiah(amount) {
   return "Rp " + Number(amount || 0).toLocaleString("id-ID");
 }
 
-// Format Tanggal Indonesia
 function formatDateTime(isoString) {
   const date = new Date(isoString);
   return date.toLocaleString("id-ID", {
@@ -24,14 +23,12 @@ function formatDateTime(isoString) {
   });
 }
 
-// Hindari XSS pada teks input pengguna
 function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text;
   return div.innerHTML;
 }
 
-// Simpan & Muat Data dari localStorage
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -50,7 +47,6 @@ function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
 }
 
-// Notifikasi Toast
 let toastTimer = null;
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -62,7 +58,6 @@ function showToast(message) {
   }, 2400);
 }
 
-// Navigasi Bottom Tab
 function initNavigation() {
   const navItems = document.querySelectorAll(".nav-item");
   const views = document.querySelectorAll(".view");
@@ -79,13 +74,24 @@ function initNavigation() {
   });
 }
 
-// Modal Controls
 function openModal(id) {
-  document.getElementById(id).classList.remove("hidden");
+  const modal = document.getElementById(id);
+  clearTimeout(modalCloseTimer);
+  modal.classList.remove("hidden");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      modal.classList.add("open");
+    });
+  });
 }
 
 function closeModal(id) {
-  document.getElementById(id).classList.add("hidden");
+  const modal = document.getElementById(id);
+  modal.classList.remove("open");
+  clearTimeout(modalCloseTimer);
+  modalCloseTimer = setTimeout(() => {
+    modal.classList.add("hidden");
+  }, 250);
 }
 
 function initModals() {
@@ -96,7 +102,6 @@ function initModals() {
   });
 }
 
-// Render Dashboard & Daftar Target
 function renderTargets() {
   const totalBalanceEl = document.getElementById("total-balance");
   const activeCountEl = document.getElementById("active-targets-count");
@@ -175,7 +180,7 @@ function renderTargets() {
 
           <div class="progress-meta">
             <span>${pctDisplay}% terkumpul</span>
-            <span>${isDone ? "Selamat!" : "Kurang " + formatRupiah(remaining)}</span>
+            <span>${isDone ? "Target tercapai!" : "Kurang " + formatRupiah(remaining)}</span>
           </div>
 
           <div class="target-actions">
@@ -192,7 +197,6 @@ function renderTargets() {
     .join("");
 }
 
-// Render Dropdown Filter & Riwayat Transaksi
 function renderHistoryFilter() {
   const filterSelect = document.getElementById("history-filter");
   const currentVal = filterSelect.value;
@@ -255,7 +259,6 @@ function renderAll() {
   renderHistory();
 }
 
-// Tambah / Edit Target
 document.getElementById("btn-open-target-modal").addEventListener("click", () => {
   document.getElementById("modal-target-title").textContent = "Target Tabungan Baru";
   document.getElementById("target-id").value = "";
@@ -319,7 +322,6 @@ document.getElementById("form-target").addEventListener("submit", (e) => {
   closeModal("modal-target");
 });
 
-// Transaksi Tabung & Tarik
 window.openTxModal = function (targetId, type) {
   const target = appData.targets.find((t) => t.id === targetId);
   if (!target) return;
@@ -373,10 +375,8 @@ document.getElementById("form-tx").addEventListener("submit", (e) => {
   showToast(type === "in" ? "Tabungan ditambahkan!" : "Penarikan berhasil!");
 });
 
-// Filter Riwayat
 document.getElementById("history-filter").addEventListener("change", renderHistory);
 
-// Export Data (JSON)
 document.getElementById("btn-export-data").addEventListener("click", () => {
   const payload = JSON.stringify(appData, null, 2);
   const blob = new Blob([payload], { type: "application/json" });
@@ -393,7 +393,6 @@ document.getElementById("btn-export-data").addEventListener("click", () => {
   showToast("File backup JSON diunduh");
 });
 
-// Import Data (JSON)
 const importInput = document.getElementById("input-import-file");
 document.getElementById("btn-import-data").addEventListener("click", () => {
   importInput.value = "";
@@ -426,7 +425,6 @@ importInput.addEventListener("change", (e) => {
   reader.readAsText(file);
 });
 
-// Reset Semua Data
 document.getElementById("btn-reset-data").addEventListener("click", () => {
   const ok = confirm("Yakin ingin menghapus SEMUA target dan riwayat tabungan? Pastikan Anda sudah Export JSON terlebih dahulu.");
   if (!ok) return;
@@ -437,7 +435,6 @@ document.getElementById("btn-reset-data").addEventListener("click", () => {
   showToast("Semua data telah direset");
 });
 
-// PWA Install Prompt
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
@@ -452,16 +449,14 @@ document.getElementById("btn-install-pwa").addEventListener("click", async () =>
   document.getElementById("btn-install-pwa").classList.add("hidden");
 });
 
-// Registrasi Service Worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
+    navigator.serviceWorker.register("sw.js").catch((err) => {
       console.error("Gagal mendaftarkan Service Worker:", err);
     });
   });
 }
 
-// Inisialisasi Aplikasi
 loadData();
 initNavigation();
 initModals();
