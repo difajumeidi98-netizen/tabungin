@@ -1,22 +1,22 @@
 {
   "name": "Tabungin",
   "short_name": "Tabungin",
-  "description": "Aplikasi pencatat tabungan pribadi offline dan ringan.",
+  "description": "Aplikasi pencatat tabungan pribadi modern, offline, dan ringan.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f1f5f9",
+  "background_color": "#0B1120",
   "theme_color": "#059669",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23059669'/%3E%3Cpath d='M54 100c0-25 19-42 42-42 19 0 36 12 42 29h12v19h-10c-4 17-19 29-38 31v10H87v-10H75v10H60v-13c-4-8-6-20-6-34z' fill='%23ffffff'/%3E%3Ccircle cx='111' cy='88' r='6' fill='%23059669'/%3E%3Crect x='82' y='40' width='28' height='10' rx='5' fill='%23fbbf24'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23064E3B'/%3E%3Cstop offset='55%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='46' fill='url(%23g)'/%3E%3Crect x='36' y='54' width='120' height='86' rx='26' fill='rgba(255,255,255,0.18)' stroke='rgba(255,255,255,0.62)' stroke-width='4'/%3E%3Cpath d='M64 80h64v16h-24v37H88V96H64V80z' fill='%23FFFFFF'/%3E%3Ccircle cx='136' cy='97' r='10' fill='%23FBBF24'/%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23059669'/%3E%3Cpath d='M144 266c0-66 51-112 112-112 51 0 97 32 112 77h31v51h-26c-10 46-51 77-102 82v26h-41v-26h-31v26h-41v-36c-10-20-14-51-14-88z' fill='%23ffffff'/%3E%3Ccircle cx='297' cy='235' r='15' fill='%23059669'/%3E%3Crect x='220' y='107' width='72' height='26' rx='13' fill='%23fbbf24'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23064E3B'/%3E%3Cstop offset='55%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23g)'/%3E%3Crect x='96' y='144' width='320' height='228' rx='68' fill='rgba(255,255,255,0.18)' stroke='rgba(255,255,255,0.62)' stroke-width='10'/%3E%3Cpath d='M170 214h172v42h-64v98h-44v-98h-64v-42z' fill='%23FFFFFF'/%3E%3Ccircle cx='364' cy='259' r='26' fill='%23FBBF24'/%3E%3C/svg%3E",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
